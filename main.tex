@@ -1,0 +1,142 @@
+% Author: Akhilesh Kumar
+% Compiler: XeLatex
+% Configuration:
+
+%Paper size and font
+\documentclass[a4paper,9.5pt]{extarticle}
+% For loading fonts
+\usepackage{fontspec} 
+\defaultfontfeatures{Mapping=tex-text}
+% Used Ubuntu Fonts
+\setmainfont[Path = ./Ubuntu/,  
+ Extension = .ttf,
+ UprightFont = *-Regular,
+ BoldFont = *-Bold,
+ ItalicFont = *-Italic,
+ SmallCapsFont = *-Medium]
+{Ubuntu}
+\usepackage{color}
+\definecolor{primary}{RGB}{130, 2, 99}
+\definecolor{secondary}{RGB}{251, 139, 36}
+\usepackage{xunicode,xltxtra,url,parskip}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper,margin=1.2cm}
+% Link configuration
+\usepackage{hyperref}
+% Link color
+\definecolor{linkcolour}{rgb}{0,0,0} 
+% Set link colors throughout the document
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour} 
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\scshape\raggedright\vspace{0.2\baselineskip}}{}{0em}{}[\vspace{0.2\baselineskip}\titlerule]
+\titlespacing{\section}{2pt}{2pt}{2pt}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0cm}
+\usepackage{tabularx}
+\usepackage{textcomp}
+\usepackage{fontawesome}
+\usepackage{enumitem}
+\setlist[description]{%
+  topsep=16pt,
+  itemsep=4pt,
+}
+
+\def\arraystretch{1}
+\renewcommand{\baselinestretch}{1.1}
+
+\begin{document}
+
+% Name and Contact
+
+\begin{multicols}{3}
+
+\normalsize  \faGlobe\ {\href{http://akhileshk.in/}{\  akhileshk.in}}\\
+\normalsize \faGithub\ {\href{https://github.com/akhilesh-k}{\  akhilesh-k}}\\
+\normalsize  \faLinkedinSquare\ {\href{https://www.linkedin.com/in/akhilesh-k}{\  akhilesh-k}}\\
+\columnbreak
+\normalsize\par{\centering{\huge\textsc{\textcolor{primary}{Akhilesh} Kumar}}\par}
+
+\columnbreak
+\raggedright\hfill\normalsize \faEnvelope\ {\href{mailto:akhileshk.juit@gmail.com}{\  akhileshk.juit@gmail.com}}\\
+\raggedright\hfill{\faPhone\ \  +91-9829754634}\\
+\raggedright\hfill{\faAddress\ \  Bengaluru-560102, KA, India}
+
+\end{multicols}
+
+%Skills
+\section{\textcolor{primary}{Technical Skills}}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Languages \& Frameworks:} Scala, Kotlin, Python, Java, Spring Boot, Micronaut, FastAPI
+    \item \textbf{Data \& Systems:} Kafka Streams, Spark, Redis, Hive, BigQuery, GCP
+    \item \textbf{Search \& AI:} Solr, Vector Search, Knowledge Graph, NLP, NER, LLMs, ADK, Langchain, MCP, Agentic Search, A2A
+\end{itemize}
+
+
+
+% Experience
+\section{\textcolor{primary}{Experience}}
+
+\textbf{Senior Engineer (Search - Data Science)}\hfill\textbf{Target Corporation}\\
+\textsc{September 2024 -- Present}
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Leading development of a \textbf{Search Agent} for deep semantic search across the platform.
+    \item Redesigned \textbf{Typeahead Contextualization}, reducing latency by \textbf{87\%} (to \textbf{\textasciitilde30 ms}) and saving \textbf{\$65K/year}.
+    \item Led \textbf{2 engineers} to integrate \textbf{vector search} into Typeahead, reducing fuzzy matches from \textbf{22\%} to \textbf{11\%}.
+    \item Built an ultra-low-latency \textbf{LSTM token completion model}, improving Typeahead CTR by \textbf{2.3\%}.
+    \item Designed a \textbf{predictive search model} using Transformer model and user sessions to anticipate queries.
+    \item Contributed development of multichannel \textbf{faceting layer} using \textbf{Roaring Bitmaps}, enabling faceting beyond Solr recall.
+    \item Introduced \textbf{metric-driven autoscaling}, reducing infrastructure cost by \textbf{\$25K/month}.
+    \item \textbf{Tech:} Scala, Kotlin, Micronaut, Spark, Vertex AI, PyTorch, Lucene, Kafka, Cassandra, ADK, A2A
+\end{itemize}
+
+\textbf{Senior Software Engineer (Search \& Recommendations)}\hfill\textbf{Quinbay, a Blibli company}\\
+\textsc{February 2021 -- September 2024}
+
+\begin{itemize}[left=0pt, parsep=2pt]
+  \item Researched, built, and deployed \textbf{LLM-based retrieval and ranking systems} (DsPy, VLLM, LTR).
+  \item Architected \textbf{Hybrid Search} (keyword + vector), eliminating \textbf{99.9\% zero-result pages} and lifting CTR by \textbf{1.3\%}.
+  \item Built a \textbf{distributed ingestion pipeline} for \textbf{12M+} vector embeddings with zero downtime.
+  \item Designed a \textbf{Human Judgment Platform}, improving search auditing efficiency by \textbf{9×}.
+  \item Deployed a \textbf{long-tail query scorer}, achieving a \textbf{1.25\% CTR uplift} in A/B tests.
+  \item Delivered a \textbf{click-based reranking model}, improving NDCG by \textbf{0.3\%}.
+  \item \textbf{Tech:} Java, Spring Boot, Python, Solr, Milvus, Kafka, BigQuery, Redis, BERT, Scala
+\end{itemize}
+
+\textbf{Data Science Intern}\hfill\textbf{Ericsson Global India}\\
+\textsc{February 2020 -- February 2021}
+\begin{itemize}[left=0pt,itemsep=0pt,parsep=0pt]
+    \item Worked as an intern in the Data Science team on predictive models for Global Network anomaly detection.
+\end{itemize}
+
+% & \begin{itemize}[left=0pt,parsep=4pt]
+%   \item Wrote Backend services for collecting hardware and sensor metrics in real time to create optimize run cycle.
+% \end{itemize} \\
+
+% \vspace{0.2cm}
+
+% Projects
+\section{\textcolor{primary}{Projects}}
+
+\textbf{\href{https://pocket.akhileshk.in/}{\ Pocket (Personal Finance App)}}
+    & \begin{itemize}[parsep = 0pt]
+    \item[] Built an app for personal finance which finds all the expenses and investments.
+    \item[] Used Python, flask, MongoDB and Vue3.
+
+\end{itemize}\\
+\textbf{\href{https://metajuit.github.io/metaqp/}{\ MetaQP (Fuzzy Question Paper Searching)}}
+
+& \begin{itemize}
+  \item[] Built during my university, 1000+ users, 5000+ search queries, and has served 1500+ downloads in its lifetime.
+\end{itemize}\\
+\vspace{0.2cm}
+% Education
+\section{\textcolor{primary}{Education}}
+\textbf{B.Tech in \textbf{Electronics \& Communication Engineering}}\hfill\textsc{May, 2020}
+\textsc{Jaypee University of Information Technology.} 
+
+\end{document}

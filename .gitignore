@@ -1,0 +1,46 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+*.dvi
+*.ps
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.run.xml
+*.bcf
+*.idx
+*.ilg
+*.ind
+*.gls
+*.glo
+*.glg
+*.ist
+*.acn
+*.acr
+*.alg
+*.loa
+*.lol
+*.loe
+
+# Compiler caches
+latexmk/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
