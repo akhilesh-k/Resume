@@ -1,0 +1,338 @@
+%!TEX program = xelatex
+% Author: Akhilesh Kumar
+% Compiler: XeLatex
+
+\documentclass[a4paper,10pt]{extarticle}
+\usepackage{fontspec} 
+\defaultfontfeatures{Mapping=tex-text}
+\setmainfont[Path = ./Ubuntu/,  
+ Extension = .ttf,
+ UprightFont = *-Regular,
+ BoldFont = *-Bold,
+ ItalicFont = *-Italic,
+ SmallCapsFont = *-Medium]
+{Ubuntu}
+\usepackage{color}
+\definecolor{primary}{RGB}{130, 2, 99}
+\definecolor{secondary}{RGB}{104, 2, 79}
+\definecolor{bodytext}{RGB}{35, 35, 40}
+\usepackage{xunicode,xltxtra,url,parskip}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper,margin=1.6cm,top=1.6cm,bottom=1.6cm}
+\usepackage{hyperref}
+\definecolor{linkcolour}{RGB}{30, 75, 140} 
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour} 
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\scshape\color{primary}\raggedright\vspace{0.6\baselineskip}}{}{0em}{}[\vspace{0.2\baselineskip}{\color{primary}\hrule height 0.8pt}]
+\titleformat{\subsection}{\large\bfseries\color{secondary}\raggedright}{}{0em}{}
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\interlinepenalty=1000
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.5cm}
+\usepackage{tabularx}
+\usepackage{textcomp}
+\usepackage{fontawesome}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=14pt, labelsep=6pt, topsep=3pt, parsep=2pt, itemsep=3pt, before=\color{bodytext}}
+\setlist[description]{topsep=16pt, itemsep=4pt}
+
+\def\arraystretch{1.25}
+\renewcommand{\baselinestretch}{1.25}
+\color{bodytext}
+
+\begin{document}
+
+\begin{multicols}{3}
+\normalsize  \faGlobe\ {\href{http://akhileshk.in/}{\  akhileshk.in}}\\
+\normalsize \faGithub\ {\href{https://github.com/akhilesh-k}{\  akhilesh-k}}\\
+\normalsize  \faLinkedinSquare\ {\href{https://www.linkedin.com/in/akhilesh-k}{\  akhilesh-k}}\\
+\columnbreak
+\normalsize\par{\centering{\huge\textsc{\textcolor{primary}{Akhilesh} Kumar}}\par}
+\columnbreak
+\raggedright\hfill\normalsize \faEnvelope\ {\href{mailto:akhileshk.juit@gmail.com}{\  akhileshk.juit@gmail.com}}\\
+\raggedright\hfill{\faPhone\ \  +91-9829754634}\\
+\raggedright\hfill{\faMapMarker\ \  Bengaluru-560102, KA, India}
+\end{multicols}
+
+
+
+
+
+\section{\textcolor{primary}{Summary}}
+Senior Engineer with experience in Search, Information Retrieval, Vector Search, and AI/ML Systems. Proven track record of developing high-performance services, LLM-based retrieval \& ranking pipelines, and hybrid search solutions, focusing on latency, scalability, and cost-efficiency. Skilled in leveraging Machine Learning \& AI for enhanced query understanding, semantic search and reranking.
+
+
+\section{\textcolor{primary}{Technical Skills}}
+\begin{itemize}[leftmargin=14pt, parsep=2pt]
+    \item \textbf{Languages \& Frameworks:} Scala, Kotlin, Java, Python, Micronaut, Spring Boot, FastAPI
+    \item \textbf{Data \& Systems:} Kafka Streams, Spark, Redis, Hive, Cassandra
+    \item \textbf{Search \& AI:} Solr, Vector Search, Knowledge Graph, NLP, NER, LLMs, ADK, Langchain, MCP, A2A, LTR
+    \item \textbf{System Design:} API-first Design, Async Programming, Event-Driven, Multi Agent, Agentic Workflows
+    \item \textbf{Infrastructure \& Tools:} TAP, Vela, Velocity, Docker, K8, Kubeflow, Git, Grafana, Vertex AI
+\end{itemize}
+
+
+\section{\textcolor{primary}{Experience}}
+
+\textbf{Target Corporation}\\
+Senior Engineer\\
+\textbf{September 2024 -- Present}
+\begin{itemize}[leftmargin=14pt, parsep=2pt]
+    \item Designed NER evaluation framework to measure Query understanding agent's efficacy within Agentic search.
+    \item Contributed to the architecture along with PE and spearheaded the development of \textbf{Search Agent} utilizing LangGraph and Agent-to-Agent (A2A) protocol for multi agent workflow based multi-step reasoning, query grounding, and semantic retrieval across enterprise search.
+    \item Architeched and redesigned the \textbf{Typeahead Contextualization}. Contributed with writing a model inferencing service \textbf{Typeahead Contextualization Engine} in Kotlin and Micronaut, transitioning to asynchronous session-state evaluation; cut P99 request latency by \textbf{87\%} (from 230ms to \textbf{$\sim$30ms}) while reducing infrastructure footprint by \textbf{\$65K/year}.
+    \item Took initiative of introducing metric-based auto-scaling across all Guided Search services, improved system resilience, and led peak-readiness efforts to ensure stable performance during high-traffic events.
+    \item Led an initiative of introducing \textbf{vector search} into Typeahead suggestions. Contributed with writing a high performance microservice for vector retrieval using FastAPI and Faiss, reducing the low-relevance fuzzy keyword matches from 22\% to 11\% .
+    \item Proposed and delivered a cross functional project \textbf{an ultra-low-latency LSTM token completion model} for character-level prefix prediction, deployed via ONNX Runtime with sub-5ms inference and lifting Typeahead CTR by \textbf{2.3\%} collectively with vector search in TA.
+    \item Designed and Led the development of \textbf{Dynamic faceting on DPLP pages} based on Guest interaction. Contributed with a \textbf{Pyspark Kafka Streaming Pipeline} to aggregate TCIN to Promo mapping and write Parquet data to HDFS and GCS.
+    \item Led the deprecation of legacy device-specific dictionaries and migration to a Unified Typeahead Dictionary; drove scoring algorithm refactoring, deployment, and A/B test execution to achieve a \textbf{1.91\% CTR lift}.
+    \item Contributed to multiple Argus Migration, Micronaut upgrades, Shepherd and Firefly v2 to vNext Migrations for services and Jobs within the Guided Search Squad.  
+    \item \textbf{Tech:} Scala, Kotlin, Micronaut, Spark, Vertex AI, PyTorch, Lucene, Kafka, Cassandra, ADK, A2A
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Blibli.com (Tiket Group)}\\
+Data Scientist (Search \& Recommendations)\\
+\textbf{March 2024 -- September 2024}
+\begin{itemize}[leftmargin=14pt, parsep=2pt]
+    \item Fine-tuned RoBERTa bi-encoder model using Multiple Negatives Ranking (MNR) Loss and contrastive learning on query-product pairs.
+    \item Engineered a real-time spellcheck and auto-completion engine combining Levenshtein edits, n-gram dictionary, sympell and context-aware neural spelling model for Indonesian Phonetics.
+    \item \textbf{Skills:} Python, BERT, DsPy, Metaphone, Soundex, NLP, Symspell
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Blibli.com (Tiket Group)}\\
+Senior Software Engineer (Search \& Recommendations)\\
+\textbf{February 2021 -- March 2024}
+\begin{itemize}[leftmargin=14pt, parsep=2pt]
+    \item Architected a two-stage \textbf{Hybrid Search} architecture combining BM25 keyword matching with dense Milvus vector embeddings via Reciprocal Rank Fusion (RRF), eliminating \textbf{99.9\% of zero-result search pages} and boosting overall platform CTR by \textbf{1.3\%}.
+    \item Built a resilient, event-driven \textbf{distributed ingestion pipeline} using Spark and Kafka Streams to generate, format, and index \textbf{12M+} vector embeddings into Milvus with zero downtime and strict P99 latency SLAs.
+    \item Designed an automated \textbf{Human Judgment \& Search Audit Platform}, streamlining human-in-the-loop relevance labeling and offline NDCG evaluation workflows to accelerate search auditing efficiency by \textbf{9×}.
+    \item Developed and deployed a \textbf{long-tail query scoring model} using query expansion and frequency-weighted intent classification, delivering a \textbf{1.25\% CTR uplift} in live A/B testing.
+    \item Formulated a \textbf{click-through rate (CTR) reranking model} trained on implicit user feedback signals (clicks, add-to-carts, purchases), achieving a \textbf{0.3\% improvement in NDCG@10}.
+    \item \textbf{Tech:} Java, Spring Boot, Python, Solr, Milvus, Kafka, BigQuery, Redis, BERT, Scala
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Ericsson Global India}\\
+Assistant Engineer Trainee\\
+Noida\\
+\textbf{February 2020 -- February 2021}
+\begin{itemize}[leftmargin=14pt, parsep=2pt]
+    \item Developed multivariate time-series \textbf{anomaly detection models} utilizing LSTM Autoencoders and Isolation Forests on network telemetry metrics (packet loss, latency spikes, throughput drops) to predict telecom cell tower faults.
+    \item Built automated data preprocessing and feature engineering pipelines in Python and PySpark to aggregate gigabytes of daily network log telemetry for offline model training.
+    \item \textbf{Tech:} Python, PySpark, Scikit-learn, Keras/TensorFlow, Pandas, NumPy
+\end{itemize}
+
+
+\clearpage
+\section{\textcolor{primary}{Reflection on Engineering Contributions}}
+
+\subsection*{\textcolor{secondary}{Architecture \& Design}}
+Authored and led the architecture design for key systems, including Query Understanding Agent, Query Grounding Service, Typeahead Contextualization, Search Box vector suggestions service, DPLP Facets pipeline, and the Unified Dictionary pipeline.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Proactively collaborated with product leaders, principal engineers, and data science teams to align on architecture contracts for LLM/Agentic query grounding and multi-channel search pipelines.
+    \item Navigated complex low-latency constraints and architecture challenges for Typeahead systems delivering high performance, scalable and reliable systems.
+    \item Drove technical design decisions that ensured seamless integration with broader product and technical goals.
+\end{itemize}
+
+\subsection*{\textcolor{secondary}{Ownership \& Delivery}}
+Owned end-to-end delivery for critical services and jobs for Guided search squads, including Search Box service, SB Vector Suggestions, Typeahead Contextualization, Query Understanding Agent, Query Grounding Service, ensuring design, benchmarking, deployment pipelines, and observability at every stage.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Practively identified and resolved production issues, providing on-call support across squads to maintain the SLA for stability and reliability of systems.
+    \item Maintained long-term operational health by setting up robust SLA monitoring, automating incident response, and proactively tuning high-throughput JVM/Scala microservices.
+    \item Effectively managed release milestones, clearing cross-squad blockers and ensuring alignment on deliverable timelines.
+\end{itemize}
+
+\subsection*{\textcolor{secondary}{Engineering Excellence}}
+Developed and maintained core services within Guided Search Squad, ensuring architectural consistency through usage of Cookiecutter / Search Common libraries, and adherence to team-wide engineering standards.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Contributed to Common libraries and frameworks used across the Search team, resulting in better code consistency and faster development.
+    \item Built automated CI/CD pipelines with comprehensive test coverage, validation checks and automated canary deployments across environments.
+    \item Deployed application on TAP with observability and monitoring through Grafana dashboards, alert setup, and fine-grained metric tracking for core KPIs.
+    \item Upheld high engineering standards through detailed code reviews, rigorous testing practices, and well-documented RFCs and ADRs.
+\end{itemize}
+
+\subsection*{\textcolor{secondary}{Product Thinking}}
+Aligned technical strategy with core product metrics to deliver measurable impact on user experience, latency, and business performance.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Partnered with Product Owner, SEMs and cross-squad teams to deliver features and improvements for Guests.
+    \item Designed metric-driven autoscaling policies based on real-time request patterns, delivering \$25K/month in cloud infrastructure cost reductions without impacting P99 latency.
+    \item Integrated vector search to mitigate zero-result and fuzzy query failures, cutting irrelevant query matches by half (22\% to 11\%).
+\end{itemize}
+
+\subsection*{\textcolor{secondary}{Team Influence \& Mentorship}}
+Fostered a high-performing engineering culture by mentoring team members, leading technical discussions, and driving best practices.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Had the opportunity and privilege to mentor engineers on .
+    \item Frequently consulted by peers within and across teams on complex topics such as deployment of ML models, Agentic AI and Typeahead and Facet systems.
+    \item Led architecture review sessions through bi-weekly design disucssion sessions.
+    \item Actively participated in onboarding new engineers to the team's processes, tools, and best practices, ensuring their smooth integration into the team.
+\end{itemize}
+
+\subsection*{\textcolor{secondary}{Cross-Functional Enabler}}
+Collaborated closely with product managers, data science teams, and platform engineering squads to drive seamless cross-functional delivery.
+
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item Collaborated closely with PMs, Data Scientists, and SEMs to align on goals for enhancing Typeahead relevance resulting to improve overall search relevance, helping to shape shared plans for initiatives like Query understanding within Search Agent and Contextualization based on Guest context.
+    \item Worked alongside platform infrastructure teams to standardize cloud resource provisioning and container orchestration.
+    \item Served as the primary technical interface between search platform engineering and business product managers to translate feature goals into execution roadmaps.
+\end{itemize}
+
+
+\section{\textcolor{primary}{Projects}}
+
+\subsection*{\textcolor{secondary}{Agentic Search}}
+\textit{Contributed to the Architecture and Development of Agentic Search to introduce Agent based Search experience.}
+
+\textcolor{secondary}{\textbf{1. Query-Interpretation:}}
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Background:} Implemented the Query Interpretation service to act as the query understanding layer for Store Search. This service performs multiple operations effectively on $\sim$500K input queries to improve search relevance and TMs experience, including:
+    \item \textbf{Spellcheck:} Correcting spelling errors in queries.
+    \item \textbf{Query Equivalents:} Identifying the canonical form of the query.
+    \item \textbf{Query Annotation:} Extracting facets and segments from the query.
+    \item \textbf{Query Classification:} Determining the query type as \textit{Brand, Category, ItemType, Keyword}, or \textit{TCIN/DPCI}.
+    \item \textbf{Key Challenges:}
+    \item Response-time SLA of \textbf{<100ms} as the core store search component.
+    \item Developing a reliable and efficient \textbf{Query Equivalents} module.
+    \item Ensuring \textbf{Query Annotation} responses align with Query Interpretation at high speed.
+    \item \textbf{Contribution:}
+    \item \textbf{Query Equivalents Module:} Designed \& developed to resolve queries into canonical forms.
+    \item \textbf{Query Annotation Alignment:} Aligned contracts with Query Interpretation for fast, consistent responses.
+    \item \textbf{References:} PR \#1, PR \#2
+\end{itemize}
+
+\textcolor{secondary}{\textbf{2. Embeddings-Generator Service:}}
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Description:} Designed and implemented a high-performance embeddings generation service in Kotlin to convert input queries into vector embeddings for downstream retrieval. Core infrastructure for indexing $\sim$5M items into Elasticsearch.
+    \item \textbf{Key Challenges:}
+    \item Identifying suitable JVM libraries for HuggingFace transformer model inference.
+    \item Achieving fast response times with reasonable per-instance request concurrency.
+    \item \textbf{Contribution:}
+    \item Integrated `aiDJL` library for JVM-native HuggingFace model inference.
+    \item Conducted performance testing \& system tuning to achieve P95 latency < 60ms @ 20TPS per instance.
+    \item Served as the foundation for the unified embedding-inference service.
+    \item \textbf{References:} PR, Perf-Test Results
+\end{itemize}
+
+\textcolor{secondary}{\textbf{3. Spanish-Term Handling:}}
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Background:} Spellcheck system received non-English/Spanish queries resulting in incorrect high-confidence corrections.
+    \item \textbf{Solution:} Designed and implemented a language-detection module within spellcheck. Non-English queries default to low-confidence suggestions.
+    \item \textbf{Key Challenges:}
+    \item Adding detection logic without breaching response-time SLAs.
+    \item High accuracy in language detection with minimal false positives on English queries.
+    \item \textbf{Contribution:}
+    \item Empirically evaluated and benchmarked open-source language-detection libraries.
+    \item Seamlessly integrated language detection into spellcheck pipeline under SLA limits.
+    \item Presented findings at QR Monthly Connect.
+    \item \textbf{References:} PR, Analysis, Presentation Deck
+\end{itemize}
+
+\textcolor{secondary}{\textbf{4. Additional Store Search Contributions:}}
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Query-Equivalents Endpoint for Theme-Search:} Enabled query-equivalents endpoint for Theme-Search functionality.
+    \item \textbf{Spellcheck for Store-Search:} Integrated spellcheck capabilities into Store-Search.
+    \item \textbf{Application Startup Time Optimization:} Optimized startup performance and responsiveness.
+    \item \textbf{QueryRewrite Refactoring:} Refactored QueryRewrite for maintainability and scale.
+\end{itemize}
+
+
+\subsection*{\textcolor{secondary}{Guest Context}}
+
+\textcolor{secondary}{\textbf{Deal-Seeker Signal Implementation:}}
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Background:} Developed model and pipeline to identify "deal-seeker" guests based on recent context and interactions to drive demand.
+    \item \textbf{Contribution:}
+    \item \textbf{Data Exploration:} Identified data sources and consumption mechanics.
+    \item \textbf{Ingestion \& API Creation:} Implemented complete signal ingestion pipeline exposed as API with P99 < 15ms.
+    \item Tech used: Kafka Streams for data aggregation and Micronaut Caffeine cache for TCIN deals lookup.
+    \item \textbf{References:} DS Proposed Approach RFC, Context-Ingester PR, Context-Poster PR, Context-API PR
+\end{itemize}
+
+\clearpage
+
+% Data Engineering
+\section{\textcolor{primary}{Data Engineering}}
+Led and contributed to core batch and streaming data pipelines powering Search, Typeahead dictionaries, and context-aware signals:
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{PySpark \& Kafka Streaming Pipeline for Dynamic Facets:} Built streaming pipeline to process real-time TCIN-to-Promo mappings and write Parquet partitions to GCS with BigQuery external table references.
+    \item \textbf{Unified Typeahead Dictionary Pipeline:} Engineered batch ETL workflows in Spark to aggregate historical search logs, filter noise, and generate unified multi-channel dictionaries with historical date backfilling capabilities.
+    \item \textbf{Distributed Vector Embedding Ingestion:} Designed Spark and Kafka ingestion pipelines to compute and stream 12M+ vector embeddings into Milvus with zero downtime and strict P99 latency guarantees.
+    \item \textbf{Deal-Seeker Signal Aggregation:} Developed Kafka Streams topology with Micronaut Caffeine caching to process real-time guest interaction events for QUAR scoring.
+\end{itemize}
+
+% PRs Reviewed
+\section{\textcolor{primary}{PRs Reviewed}}
+Actively maintained high engineering standards and code quality across squads through thorough technical reviews:
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Guided Search \& Typeahead Squad Services:} Conducted comprehensive reviews for Kotlin, Scala, and Python microservices, emphasizing non-blocking async execution, memory footprint optimization, and sub-30ms P99 SLAs.
+    \item \textbf{Search Common Libraries:} Reviewed core shared frameworks (Cookiecutter, Search Common modules), ensuring API backward compatibility, logging standards, and resilience patterns across squads.
+    \item \textbf{Data Pipelines \& ML Inference:} Reviewed PySpark ETL jobs, ONNX Runtime integration models, and Solr/Faiss search configuration changes.
+\end{itemize}
+
+% Contributions Outside Squad
+\section{\textcolor{primary}{Contributions Outside Squad}}
+Drove cross-squad impact, platform modernization, and knowledge sharing across broader search and engineering organizations:
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Search Common Libraries \& Frameworks:} Contributed reusable utilities and architectural templates to Search Common libraries, accelerating new microservice bootstrap times across squads.
+    \item \textbf{Platform \& Framework Upgrades:} Led cross-team initiatives for Micronaut version upgrades, Argus metrics migrations, and Shepherd/Firefly v2 to vNext platform transitions for search services and batch jobs.
+    \item \textbf{Cross-Squad Architecture Alignment:} Partnered with SEMs, PMs, and Data Science teams outside Guided Search to align on API contracts for Query Understanding, Agentic Search, and Guest Contextualization.
+    \item \textbf{Technical Mentorship \& Knowledge Sharing:} Conducted bi-weekly design discussion sessions, recorded technical deep-dives (Query Understanding explainability), and mentored engineers across squads on ML model deployment and vector search.
+\end{itemize}
+
+\clearpage
+
+\section{\textcolor{primary}{Technical Breadth}}
+I had the opportunity to contribute to several improvements to the Typeahead system and have played a role in making the process
+more transparent and understandable for the wider team. Below are examples of my involvement:
+\begin{itemize}[left=0pt, parsep=2pt]
+    \item \textbf{Typeahead Flow Diagram:} Created flow diagram outlining end-to-end typeahead flow.
+    \item \textbf{Typeahead dictionary debuggability and ability to generate dictionary on historical dates:} Optimized dictionary creation pipeline for easier debugging.
+    \item \textbf{Query Understanding Explainability:} Recorded comprehensive spellcheck system presentation for DS and product owners.
+    \item \textbf{Offline Feature Analyses:}
+    \item NoisyChannel Model Integration Analysis
+    \item Bigram Spellcheck Analysis
+    \item Spanish-Term Detection Analysis
+    \item \textbf{Space-Normalization Collaboration:} Partnered with DS team to resolve space-normalization using off-the-shelf embeddings and T5 transformer models.
+    \item \textbf{CCPA Compliance Integration Design:} Authored guest-context architecture guide enabling DS team to implement CCPA compliance independently.
+\end{itemize}
+
+
+\section{\textcolor{primary}{Certifications}}
+
+\textbf{Gen AI: Applied Learning through ThinkTank}\\
+\faLink\ \href{}{\underline{Certificate}}\\[6pt]
+\textbf{Agentic AI Training - Target L\&D}\\
+\faLink\ \href{}{\underline{Badge}}\\[6pt]
+\textbf{Influencing Beyond Authority Through Strategic Communication - Target Skill Cafe}\\
+\faLink\ \href{}{\underline{Workday}}\\[6pt]
+\textbf{Natural Language Processing with Classification and Vector Spaces}\\
+\faLink\ \href{https://coursera.org/share/a4a59d694a16733b0cf7a445245d8cd4}{\underline{Coursera Certificate Link}}\\[6pt]
+\textbf{Deep Learning Specialization}\\
+\faLink\ \href{https://coursera.org/share/414492097d81ea35770a5e48ea0cd964}{\underline{Coursera Certificate Link}}
+
+
+\section{\textcolor{primary}{Education}}
+
+\textbf{MS in Computer Science}\hfill\textbf{Incoming Spring 2027}\\
+Georgia Institute of Technology
+
+\vspace{0.25cm}
+\textbf{B.Tech in Electronics \& Communication Engineering}\hfill\textbf{May 2020}\\
+Jaypee University of Information Technology
+
+
+\end{document}
